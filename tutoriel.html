@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de mon agenda 2027</title>
+<meta name="theme-color" content="#fbe6ed">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: une lettre tendre qui accompagne un cadeau, claire et rassurante
+   IDEA: le petit livret glissé dans la boîte d'un joli carnet
+   PICTURE: une carte-cadeau avec ruban en ouverture, puis des mini-maquettes de l'agenda à chaque étape
+   COLOUR and TYPE: rose poudré, lilas, framboise ; Dancing Script pour les titres, Nunito pour le texte
+   LAYOUT: une colonne de lecture (720px), chaque étape dans une carte numérotée */
+:root{color-scheme:light;--bg:#fbe6ed;--paper:#fffafc;--ink:#4a2c3d;--soft:#9b7389;--rose:#e86a92;--blush:#f9d3df;--lilac:#d9c8f0;--mint:#cdeee0;--peach:#ffdcc8;--gold:#f6dfa8;--line:#f0d5df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.script{font-family:"Dancing Script",cursive;font-weight:700;line-height:1.05}
+a{color:var(--rose);font-weight:800}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.gift{position:relative;background:var(--paper);border-radius:26px;padding:44px clamp(20px,5vw,48px) 36px;box-shadow:0 18px 40px -18px rgba(150,60,100,.35);text-align:center;overflow:hidden}
+.gift::before{content:"";position:absolute;left:0;right:0;top:46%;height:30px;background:linear-gradient(#f7b6c9,#e86a92);opacity:.25}
+.gift::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;transform:translateX(-50%);background:linear-gradient(90deg,#f7b6c9,#e86a92);opacity:.25}
+.gift>*{position:relative;z-index:1}
+.gift svg{width:120px;height:auto}
+.gift h1{font-size:clamp(46px,9vw,64px);color:var(--rose);margin:6px 0 10px}
+.gift p{max-width:520px;margin:8px auto;background:var(--paper);border-radius:12px;padding:2px 6px}
+.sig{font-family:"Dancing Script",cursive;font-size:30px;color:#a77bd6;margin-top:14px}
+.go{display:inline-block;margin-top:16px;background:var(--rose);color:#fff;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:44px}
+</style>
+<section class="gift">
+  <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M60 40C40 10 10 12 16 30 22 46 46 44 60 40 74 44 98 46 104 30 110 12 80 10 60 40Z" fill="#e86a92"/><path d="M56 42L40 68M64 42L80 68" stroke="#e86a92" stroke-width="8" stroke-linecap="round"/><circle cx="60" cy="40" r="9" fill="#d14f7a"/></svg>
+  <h1 class="script">Pour toi, Alicia</h1>
+  <p>Voici ton agenda 2027, rien que pour toi : pour organiser tes journées, prendre soin de toi, garder les jolis moments avec notre fils et nourrir ta relation avec Jéhovah.</p>
+  <p>Ce petit guide t'explique tout, pas à pas.</p>
+  <div class="sig">Avec tout mon amour, Gilles</div>
+  <a class="go" href="./">Ouvrir mon agenda</a>
+</section>
+
+<style>
+h2.script{font-size:38px;color:var(--rose);margin:38px 0 12px}
+.step{background:var(--paper);border-radius:22px;padding:20px clamp(16px,4vw,28px);margin:16px 0;box-shadow:0 8px 20px -14px rgba(150,60,100,.35);display:grid;grid-template-columns:48px 1fr;gap:4px 16px}
+.n{width:44px;height:44px;border-radius:50%;background:var(--cc,var(--blush));display:grid;place-items:center;font-weight:800;font-size:20px;grid-row:span 3}
+.step h3{margin:6px 0 4px;font-size:21px}
+.step p{margin:6px 0}
+.step ul,.step ol{margin:6px 0;padding-inline-start:20px}
+.step li{margin:4px 0}
+.c-lilac{--cc:var(--lilac)}.c-mint{--cc:var(--mint)}.c-peach{--cc:var(--peach)}.c-gold{--cc:var(--gold)}
+.tip{background:#fff;border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:16px}
+.tip b{color:var(--rose)}
+kbd{display:inline-block;background:var(--blush);border-radius:8px;padding:0 8px;font:700 15px Nunito,sans-serif;white-space:nowrap}
+@media(max-width:520px){.step{grid-template-columns:1fr}.n{grid-row:auto}}
+</style>
+<h2 class="script">Pour bien commencer</h2>
+
+<section class="step"><div class="n">1</div><div>
+  <h3>Mets l'agenda sur ton écran d'accueil</h3>
+  <ol><li>Ouvre ce lien dans <b>Safari</b> : <a href="https://techno-ponin.github.io/Agenda-2027/">techno-ponin.github.io/Agenda-2027</a></li>
+  <li>Touche le bouton <kbd>Partager</kbd> (le carré avec la flèche vers le haut).</li>
+  <li>Choisis <kbd>Sur l'écran d'accueil</kbd>, puis <kbd>Ajouter</kbd>.</li></ol>
+  <p>Une icône rose « 2027 » apparaît : touche-la, ton agenda s'ouvre en plein écran comme une vraie appli.</p>
+</div></section>
+
+<section class="step c-lilac"><div class="n">2</div><div>
+  <h3>Active l'écriture manuscrite (Griffonner)</h3>
+  <p>Va dans <kbd>Réglages</kbd> › <kbd>Apple Pencil</kbd> et active <kbd>Griffonner</kbd>. Grâce à ça, tu écris à la main dans les cases et l'iPad transforme ton écriture en texte.</p>
+</div></section>
+
+<section class="step c-peach"><div class="n">3</div><div>
+  <h3>Écris ton prénom et ton mot de l'année</h3>
+  <p>Sur la page <b>Accueil</b>, ton prénom est déjà sur la couverture. Écris ensuite ton mot de l'année, ta devise et ta vision 2027 dans les six domaines de ta vie. C'est le cœur de ton année !</p>
+</div></section>
+
+<h2 class="script">Se repérer</h2>
+
+<section class="step c-gold"><div class="n">4</div><div>
+  <h3>Les onglets en haut</h3>
+  <p>Fais glisser la barre d'onglets avec le doigt pour tous les voir :</p>
+  <ul>
+    <li><b>Année</b> : les 12 mois d'un coup d'œil, les jours fériés, la Commémoration (lundi 22 mars) et les assemblées.</li>
+    <li><b>Mois</b>, <b>Semaine</b>, <b>Jour</b> : ton agenda. Les flèches ‹ › passent au précédent ou au suivant.</li>
+    <li><b>Maman</b>, <b>Glow up</b>, <b>Motivation</b>, <b>Vie spirituelle</b>, <b>Happiness</b> : tes carnets thématiques.</li>
+    <li><b>Notes</b> : 12 pages libres pour dessiner ou écrire ce que tu veux.</li>
+  </ul>
+  <div class="tip"><b>Astuce :</b> le bouton <kbd>Aujourd'hui</kbd> en haut à droite t'emmène directement à la page du jour. Dans le calendrier, touche un numéro pour ouvrir ce jour-là.</div>
+</div></section>
+
+<h2 class="script">Écrire avec ton Pencil</h2>
+
+<style>
+.mock{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border-radius:18px;box-shadow:0 6px 16px -10px rgba(120,40,80,.5);padding:8px;margin:10px 0}
+.mock span{border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;background:var(--bg)}
+.mock .on{background:var(--rose);color:#fff}
+.mock i{width:22px;height:22px;border-radius:50%;display:inline-block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+</style>
+<p>En bas de l'écran, une petite barre te laisse choisir entre deux façons d'écrire.</p>
+
+<section class="step"><div class="n">5</div><div>
+  <h3>Le mode Texte : écrire dans les cases</h3>
+  <div class="mock"><span class="on">Texte</span><span>Encre ✎</span></div>
+  <p>Écris simplement au Pencil dans une case : ton écriture devient du texte bien net. Le clavier marche aussi si tu préfères.</p>
+  <div class="two">
+    <div class="tip"><b>Effacer un mot :</b> raye-le en zigzag.</div>
+    <div class="tip"><b>Sélectionner :</b> entoure les mots.</div>
+    <div class="tip"><b>Ajouter un mot au milieu :</b> appuie et garde le Pencil posé à l'endroit voulu.</div>
+    <div class="tip"><b>Cocher :</b> touche le petit carré rose devant une ligne.</div>
+  </div>
+</div></section>
+
+<section class="step c-lilac"><div class="n">6</div><div>
+  <h3>Le mode Encre : dessiner, décorer, surligner</h3>
+  <div class="mock"><span>Texte</span><span class="on">Encre ✎</span><span class="on">Stylo</span><span>Surligneur</span><span>Gomme</span><span>Stickers</span><i style="background:#4a2c3d"></i><i style="background:#e86a92"></i><i style="background:#a77bd6"></i><i style="background:#5bb5a2"></i></div>
+  <p>Ici, ton Pencil écrit librement par-dessus la page, comme sur du papier. Tes doigts, eux, font toujours défiler la page.</p>
+  <ul>
+    <li><b>Stylo</b> : appuie plus fort pour un trait plus épais.</li>
+    <li><b>Surligneur</b> : pour mettre en valeur un rendez-vous important.</li>
+    <li><b>Gomme</b> : passe dessus pour effacer un trait ou un sticker.</li>
+    <li><b>Stickers</b> : choisis un petit dessin (fleur, cœur, Bible…) puis touche la page pour le coller.</li>
+    <li>Les ronds de couleur et les trois points changent la <b>couleur</b> et l'<b>épaisseur</b>.</li>
+    <li><kbd>Annuler</kbd> revient en arrière. <kbd>Effacer la page</kbd> enlève tous les dessins de la page (il faut toucher deux fois, pour éviter les accidents).</li>
+  </ul>
+  <div class="tip"><b>Bon à savoir :</b> repasse en mode <b>Texte</b> pour écrire dans les cases. Les gestes spéciaux du Pencil Pro (presser, faire tourner) ne servent pas dans l'agenda.</div>
+</div></section>
+
+<section class="step c-mint"><div class="n">7</div><div>
+  <h3>Les pastilles et les boutons</h3>
+  <ul>
+    <li><b>Habitudes et verres d'eau</b> : touche une pastille pour la colorier, touche encore pour l'effacer.</li>
+    <li><b>Humeur et énergie</b> : touche le mot qui te correspond aujourd'hui.</li>
+    <li><b>Mon année en pixels</b> (Happiness) : chaque toucher change la couleur de la case, de « Difficile » à « Rayonnante ».</li>
+    <li><b>Lecture de la Bible</b> (Vie spirituelle) : touche un livre quand tu l'as fini, il devient doré.</li>
+  </ul>
+</div></section>
+
+<h2 class="script">Une petite routine toute douce</h2>
+
+<section class="step c-peach"><div class="n">8</div><div>
+  <h3>Pas besoin de tout remplir</h3>
+  <p>L'agenda est là pour te faire du bien, pas pour te mettre la pression. Voici une idée de rythme :</p>
+  <ul>
+    <li><b>Le matin (5 min)</b> : page <b>Jour</b>. Lis la phrase du jour, note tes 3 priorités et ton planning.</li>
+    <li><b>Le soir (5 min)</b> : coche tes habitudes, écris 3 choses pour lesquelles tu remercies Jéhovah, colorie ta case de l'année en pixels.</li>
+    <li><b>Le dimanche</b> : page <b>Semaine</b>. Ton intention, tes menus, ta liste de courses, tes réunions.</li>
+    <li><b>Le 1er du mois</b> : page <b>Mois</b>. Tes objectifs, ton focus glow up, et le petit bilan du mois passé.</li>
+  </ul>
+</div></section>
+
+<h2 class="script">Garder tes notes en sécurité</h2>
+
+<section class="step c-gold"><div class="n">9</div><div>
+  <h3>Tout s'enregistre tout seul</h3>
+  <p>Tout ce que tu écris est gardé <b>sur ton iPad</b>, et nulle part ailleurs : personne d'autre ne peut le lire.</p>
+  <p>Mais si tu changes d'iPad ou si tu effaces les données de Safari, tes notes seraient perdues. Alors, une fois par mois :</p>
+  <ol><li>Sur la page <b>Accueil</b>, en bas, touche <kbd>Copier ma sauvegarde</kbd>.</li>
+  <li>Ouvre l'appli <b>Notes</b> et colle-la dans une note « Sauvegarde agenda ».</li></ol>
+  <p>Pour la récupérer un jour : copie ce texte depuis Notes, colle-le dans la case de la page Accueil, puis touche <kbd>Restaurer depuis le texte collé</kbd>.</p>
+</div></section>
+
+<style>
+.end{text-align:center;margin-top:36px}
+.end p{font-family:"Dancing Script",cursive;font-size:34px;color:var(--rose);margin:0 0 6px}
+</style>
+<div class="end"><p>Belle année 2027, ma chérie ♡</p><a class="go" href="./">Ouvrir mon agenda</a></div>
+
+</main>
+</body>
+</html>
