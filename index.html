@@ -460,6 +460,17 @@ ul.evs li{background:#f8eef1;border-radius:4px;padding:1px 4px;margin:1px 0;over
 #sres a{display:block;background:#fffdfb;border-radius:14px;padding:10px 14px;margin:6px 0;text-decoration:none;color:#5b4a50}
 #sres b{display:block;font:13px "Special Elite",monospace;color:#b8697d}#sres span{font:17px "Patrick Hand",cursive}
 #sres .none{text-align:center;color:#a08c93;padding:20px}
+
+.it.cut>img{filter:drop-shadow(0 3px 5px rgba(80,40,50,.3))}
+.cutov{position:fixed;inset:0;z-index:80;background:rgba(40,28,34,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.cuth{margin:0;color:#fff;font:20px "Patrick Hand",cursive}
+.cutwrap{position:relative;line-height:0;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/20px 20px;border-radius:8px;overflow:hidden}
+.cutwrap img{display:block;max-width:92vw;max-height:70vh;-webkit-user-drag:none;user-select:none}
+.cutwrap canvas{position:absolute;left:0;top:0;touch-action:none;cursor:crosshair}
+.cutbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;width:min(92vw,640px)}
+.cutbar button{border:0;border-radius:999px;padding:10px 16px;min-height:44px;font:15px Nunito,sans-serif;font-weight:700;background:#fff;color:#5b4a50}
+.cutbar .ok{background:#cf8d9d;color:#fff}
+.cbx{color:#fff;font:15px Nunito,sans-serif;display:flex;gap:6px;align-items:center}.cbx input{width:20px;height:20px}
 </style>
 <script>
 {
@@ -668,7 +679,7 @@ V.guide=()=>`<p class="kick">Mes carnets</p>${shelf(0)}<div class="gd">
 <section class="card c-mint"><h3>Photos et stickers</h3><p>L'icône <b>photo</b> ouvre ta galerie : choisis une image, elle se colle sur la page. Tu peux aussi faire glisser une photo depuis Safari directement sur ton carnet.</p><p>Le <b>cœur</b> ouvre la boîte de stickers : touche-en un pour le coller.</p><p>Touche une photo ou un sticker pour le sélectionner : fais-le glisser pour le déplacer, tire le rond rose en bas à droite pour l'agrandir, le rond du haut pour le tourner, et × pour l'enlever. Touche ailleurs pour terminer.</p></section>
 <section class="card c-gold"><h3>Le texte du jour</h3><p>Sur chaque page Jour, touche <kbd>Lire sur le site</kbd> : le texte du jour s'ouvre à la bonne date. Sélectionne le verset, <kbd>Copier</kbd>, reviens et touche <kbd>Coller le verset</kbd>. Note tes réflexions dans le cadre en dessous.</p></section>
 <section class="card"><h3>Mes carnets</h3><p>Dans Notes, chaque petit carnet à rabat a sa couleur. Écris son titre sur l'étiquette (recettes, réunions, idées…), puis touche le carnet pour l'ouvrir. Dedans, tu peux écrire au clavier (choisis la police et la couleur) ou au Pencil avec un stylo de la planche, les deux à la fois. Chaque carnet a 10 pages.</p></section>
-<section class="card"><h3>Post-it, lasso et plans</h3><p>L'icône <b>post-it</b> colle une note repositionnable : écris dedans, déplace-la, change sa couleur. Touche un post-it, une photo ou un sticker : <kbd>Premier plan</kbd>, <kbd>Arrière-plan</kbd> et <kbd>Sous le texte</kbd> règlent ce qui passe devant ou derrière.</p><p>Le <b>lasso</b> : entoure une partie de ton écriture, puis fais-la glisser pour la déplacer. La poubelle supprime la sélection.</p><p>Penche le Pencil avec le crayon ou le surligneur pour un trait plus large ; en approchant le Pencil, un petit rond te montre où il va écrire.</p></section>
+<section class="card"><h3>Post-it, lasso et plans</h3><p>L'icône <b>post-it</b> colle une note repositionnable : écris dedans, déplace-la, change sa couleur. Touche un post-it, une photo ou un sticker : <kbd>Premier plan</kbd>, <kbd>Arrière-plan</kbd> et <kbd>Sous le texte</kbd> règlent ce qui passe devant ou derrière.</p><p><b>Détourer une photo</b> : touche la photo, puis <kbd>Détourer ✂︎</kbd>, entoure ce que tu veux garder et touche <kbd>Découper</kbd>. Le fond disparaît et l'élément devient un sticker.</p><p>Le <b>lasso</b> : entoure une partie de ton écriture, puis fais-la glisser pour la déplacer. La poubelle supprime la sélection.</p><p>Penche le Pencil avec le crayon ou le surligneur pour un trait plus large ; en approchant le Pencil, un petit rond te montre où il va écrire.</p></section>
 <section class="card c-mint"><h3>Rendez-vous et recherche</h3><p>Ce que tu écris dans le planning d'un jour apparaît aussi dans la semaine et le mois. Tes rendez-vous réguliers (réunions, culte familial…) se règlent une fois sur la page <b>2027</b> et s'affichent partout.</p><p>La <b>loupe</b> en haut retrouve n'importe quel mot dans ton agenda. Dans les carnets, choisis un <b>modèle</b> de page : liste, recette, réunion, étude, idées.</p></section>
 <section class="card c-lilac"><h3>Garder tes notes en sécurité</h3><p>Tout s'enregistre tout seul sur ton iPad, et l'agenda marche même sans internet. Une fois par mois, sur la page ♡ Accueil, touche <kbd>Enregistrer dans Fichiers / iCloud</kbd> et choisis iCloud Drive. Pour récupérer : <kbd>Restaurer un fichier</kbd>.</p></section>
 <p class="end">Belle année, ma chérie ♡</p></div>`;
@@ -776,13 +787,13 @@ function placeAt(w){const r=sheet.getBoundingClientRect(),k=u(),cy=Math.min(Math
 function addItem(it){const p=placeAt(it.w);const jit=imgs().length%5*40;Object.assign(it,{id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),x:it.x??p.x+jit,y:it.y??p.y+jit,r:it.r??0});imgs().push(it);sel=it.id;touch(key);if(mode==='ink')setMode('text');renderItems()}
 const sty=(it,k)=>{const w=it.w*k,pd=it.k==='ph'?`padding:${w*.05}px ${w*.05}px ${w*.14}px;`:it.k==='note'?`padding:${w*.1}px ${w*.07}px ${w*.06}px;background:${it.c||NOTEC[0]};font-size:${Math.max(12,w*.075)}px;`:'';return `left:${it.x*k}px;top:${it.y*k}px;width:${w}px;${pd}transform:rotate(${it.r||0}deg)`};
 function renderItems(focusId){const k=u();itemsEl.textContent='';itemsB.textContent='';
-for(const it of imgs()){const d=document.createElement('div');d.className='it '+(it.k==='ph'?'ph':it.k==='note'?'note':'st')+(it.id===sel?' sel':'');d.dataset.id=it.id;
+for(const it of imgs()){const d=document.createElement('div');d.className='it '+({ph:'ph',note:'note',cut:'cut'}[it.k]||'st')+(it.id===sel?' sel':'');d.dataset.id=it.id;
 d.style.cssText=sty(it,k);
-if(it.k==='ph'){const im=document.createElement('img');im.alt='';im.draggable=false;d.appendChild(im);srcOf(it.src).then(s=>{if(s)im.src=s;else d.classList.add('broken')})}
+if(it.k==='ph'||it.k==='cut'){const im=document.createElement('img');im.alt='';im.draggable=false;d.appendChild(im);srcOf(it.src).then(s=>{if(s)im.src=s;else d.classList.add('broken')})}
 else if(it.k==='note'){const tp=document.createElement('i');tp.className='tape';d.appendChild(tp);const ta=document.createElement('textarea');ta.className='nt';ta.value=it.t||'';ta.placeholder='Écris ici…';ta.setAttribute('aria-label','Post-it');d.appendChild(ta)}
 else d.innerHTML=STK[it.src]||'';
 if(it.id===sel){d.insertAdjacentHTML('beforeend','<button class="hd ro" data-h="ro" aria-label="Tourner">↻</button><button class="hd rs" data-h="rs" aria-label="Agrandir"></button><button class="hd del" data-h="del" aria-label="Enlever">×</button>');
-const bar=document.createElement('div');bar.className='itb';bar.innerHTML=`<button data-h="front">Premier plan</button><button data-h="back">Arrière-plan</button><button data-h="bk" class="${it.bk?'on':''}">${it.bk?'Sur le texte':'Sous le texte'}</button>${it.k==='note'?NOTEC.map(c=>`<button class="ncol" data-h="nc" data-c="${c}" style="background:${c}" aria-label="Couleur du post-it"></button>`).join(''):''}`;d.appendChild(bar)}
+const bar=document.createElement('div');bar.className='itb';bar.innerHTML=`${it.k==='ph'||it.k==='cut'?'<button data-h="cut">Détourer ✂︎</button>':''}<button data-h="front">Premier plan</button><button data-h="back">Arrière-plan</button><button data-h="bk" class="${it.bk?'on':''}">${it.bk?'Sur le texte':'Sous le texte'}</button>${it.k==='note'?NOTEC.map(c=>`<button class="ncol" data-h="nc" data-c="${c}" style="background:${c}" aria-label="Couleur du post-it"></button>`).join(''):''}`;d.appendChild(bar)}
 (it.bk?itemsB:itemsEl).appendChild(d)}
 if(focusId){const t=document.querySelector(`.it[data-id="${focusId}"] .nt`);if(t)t.focus()}}
 function onItemDown(e){const d=e.target.closest('.it');if(!d||mode==='ink')return;const a=imgs(),it=a.find(x=>x.id===d.dataset.id);if(!it)return;
@@ -795,6 +806,7 @@ if(h==='front'){a.push(a.splice(a.indexOf(it),1)[0]);it.bk=false;touch(key);rend
 if(h==='back'){a.unshift(a.splice(a.indexOf(it),1)[0]);touch(key);renderItems();toast('À l\'arrière-plan');return}
 if(h==='bk'){it.bk=!it.bk;touch(key);renderItems();toast(it.bk?'Placé sous le texte':'Placé sur le texte');return}
 if(h==='nc'){it.c=e.target.dataset.c;touch(key);renderItems();return}
+if(h==='cut'){openCut(it);return}
 if(e.target.closest('.itb'))return;
 e.preventDefault();const lay=it.bk?itemsB:itemsEl,r=lay.getBoundingClientRect(),k=u(),el=lay.querySelector(`.it[data-id="${it.id}"]`)||d,cx0=r.left+(it.x+it.w/2)*k,cy0=r.top+it.y*k+el.offsetHeight/2;
 drag={it,h,lay,px:e.clientX,py:e.clientY,x0:it.x,y0:it.y,w0:it.w,r0:it.r||0,cx:cx0,cy:cy0,d0:Math.hypot(e.clientX-cx0,e.clientY-cy0)||1,a0:Math.atan2(e.clientY-cy0,e.clientX-cx0)};
@@ -804,6 +816,31 @@ if(drag.h==='rs'){it.w=Math.max(60,Math.round(drag.w0*Math.hypot(e.clientX-drag.
 else if(drag.h==='ro'){it.r=Math.round(drag.r0+(Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx)-drag.a0)*180/Math.PI)}
 else{it.x=Math.round(drag.x0+(e.clientX-drag.px)/k);it.y=Math.round(drag.y0+(e.clientY-drag.py)/k)}
 if(el)el.style.cssText=sty(it,k)}
+function openCut(it){srcOf(it.src).then(src=>{if(!src||it.src.startsWith('url:')){toast("Enregistre d'abord cette image dans ta galerie, puis ajoute-la avec l'icône photo pour la détourer");return}
+const ov=document.createElement('div');ov.className='cutov';ov.innerHTML=`<p class="cuth">Entoure ce que tu veux garder</p><div class="cutwrap"><img alt=""><canvas></canvas></div><div class="cutbar"><label class="cbx"><input type="checkbox" checked> Bord blanc</label><span class="sp"></span><button data-a="redo">Recommencer</button><button data-a="cancel">Annuler</button><button data-a="ok" class="ok">Découper</button></div>`;
+document.body.appendChild(ov);const im=ov.querySelector('img'),cv=ov.querySelector('canvas'),c=cv.getContext('2d');let P=[],drawing=false;
+const fit=()=>{const r=im.getBoundingClientRect(),q=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*q);cv.height=Math.round(r.height*q);cv.style.width=r.width+'px';cv.style.height=r.height+'px';c.setTransform(q,0,0,q,0,0);paint()};
+im.onload=fit;im.src=src;
+const pos=e=>{const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]};
+const tr=(w,h)=>{c.moveTo(P[0][0]*w,P[0][1]*h);for(const q of P)c.lineTo(q[0]*w,q[1]*h)};
+function paint(){const r=cv.getBoundingClientRect(),w=r.width,h=r.height;c.clearRect(0,0,w,h);if(P.length<2)return;
+if(!drawing){c.beginPath();c.rect(0,0,w,h);tr(w,h);c.closePath();c.fillStyle='rgba(60,40,50,.5)';c.fill('evenodd')}
+c.beginPath();tr(w,h);if(!drawing)c.closePath();c.setLineDash([7,5]);c.strokeStyle='#fff';c.lineWidth=2.5;c.stroke();c.setLineDash([])}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);P=[pos(e)];drawing=true;paint()});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e]))P.push(pos(ev));paint()});
+const up=()=>{if(drawing){drawing=false;paint()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ov.addEventListener('click',async e=>{const a=e.target.dataset.a;if(!a)return;if(a==='cancel'){ov.remove();return}if(a==='redo'){P=[];paint();return}
+if(P.length<8){toast("Entoure d'abord l'élément à garder");return}
+const bord=ov.querySelector('.cbx input').checked,iw=im.naturalWidth,ih=im.naturalHeight;let x0=1,y0=1,x1=0,y1=0;for(const [x,y] of P){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
+const pd=bord?.03:.005;x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(1,x1+pd);y1=Math.min(1,y1+pd);
+const bw=(x1-x0)*iw,bh=(y1-y0)*ih,sc=Math.min(1,1200/Math.max(bw,bh)),o=document.createElement('canvas');o.width=Math.max(1,Math.round(bw*sc));o.height=Math.max(1,Math.round(bh*sc));const g=o.getContext('2d');
+const path=()=>{g.beginPath();P.forEach(([x,y],i)=>{const X=(x-x0)*iw*sc,Y=(y-y0)*ih*sc;i?g.lineTo(X,Y):g.moveTo(X,Y)});g.closePath()};
+if(bord){path();g.lineJoin='round';g.fillStyle='#fff';g.fill();g.strokeStyle='#fff';g.lineWidth=Math.max(8,Math.max(o.width,o.height)*.04);g.stroke()}
+g.save();path();g.clip();g.drawImage(im,-x0*iw*sc,-y0*ih*sc,iw*sc,ih*sc);g.restore();
+try{const data=o.toDataURL('image/png'),id='m'+Date.now().toString(36);await putImg(id,data);
+const inner=it.k==='ph'?it.w*.9:it.w,off=it.k==='ph'?it.w*.05:0;
+Object.assign(it,{k:'cut',src:'idb:'+id,x:Math.round(it.x+off+x0*inner),y:Math.round(it.y+off+y0*inner*ih/iw),w:Math.max(80,Math.round((x1-x0)*inner))});
+touch(key);sel=it.id;renderItems();ov.remove();toast('Découpé ✂︎ Déplace-le comme un sticker')}catch(err){toast("Le détourage n'a pas fonctionné sur cette image")}});})}
 const dEnd=()=>{if(drag){drag=null;touch(key)}};
 for(const L of [itemsEl,itemsB]){L.addEventListener('pointerdown',onItemDown);L.addEventListener('pointermove',onItemMove);L.addEventListener('pointerup',dEnd);L.addEventListener('pointercancel',dEnd);
 L.addEventListener('input',e=>{if(!e.target.classList.contains('nt'))return;const it=imgs().find(x=>x.id===e.target.closest('.it').dataset.id);if(it){it.t=e.target.value;touch(key)}})}
