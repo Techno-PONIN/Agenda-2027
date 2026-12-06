@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=DM+Serif+Display&family=Special+Elite&family=Patrick+Hand&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tendre, joyeux, carnet intime d'une maman qui prend soin d'elle
    IDEA: un planner papier à intercalaires pastel, avec washi tape, qu'on remplit au Pencil
@@ -108,7 +108,22 @@ label.ck{padding:6px 0;font-weight:600}
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .links a{font-weight:700;color:var(--rose)}
 </style>
-<main><div class="sheet" id="sheet"><div id="paper"></div><canvas id="ink"></canvas></div><div class="turn"><button id="pv">‹ Page précédente</button><button id="nx">Page suivante ›</button></div></main>
+<div id="cover" class="cov" role="button" tabindex="0" aria-label="Ouvrir le carnet">
+<div class="lbook"><div class="leather" id="leather"><div class="strap"></div>
+<svg class="charms" viewBox="0 0 330 90" aria-hidden="true"><defs>
+<radialGradient id="cp" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ece8f0"/><stop offset="1" stop-color="#a9a2b4"/></radialGradient>
+<radialGradient id="cf" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f1e9f6"/><stop offset="1" stop-color="#c9bde0"/></radialGradient>
+<radialGradient id="cy" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#e5b94a"/></radialGradient>
+<radialGradient id="ck" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#f7dbe2"/><stop offset="1" stop-color="#d9a3b2"/></radialGradient>
+<radialGradient id="ch" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e3e3f6"/><stop offset="1" stop-color="#9fa3cf"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1a0d08" flood-opacity=".55"/></filter>
+<ellipse id="pt" rx="11" ry="15" cy="-14"/></defs>
+<g filter="url(#sh)"><g transform="translate(42 45)" fill="url(#cf)"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/><circle r="8" fill="url(#cy)"/></g>
+<circle cx="122" cy="45" r="26" fill="url(#cp)"/>
+<g transform="translate(200 40)"><path d="M-6 6V44a7 7 0 0 0 14 0V14a4 4 0 0 0-8 0V40" fill="none" stroke="#e9c7cf" stroke-width="3.5" stroke-linecap="round"/><g fill="url(#ck)" transform="scale(.8)"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/><circle r="7" fill="#f3d3db"/></g></g>
+<path transform="translate(282 46)" d="M0 26C-30 8-30-20-14-24-4-27 0-16 0-14 0-16 4-27 14-24 30-20 30 8 0 26Z" fill="url(#ch)"/></g></svg>
+<div class="mono" id="mono">AP</div><div class="hintc">Touche pour ouvrir</div></div></div></div>
+<main><div class="book"><div class="sheet" id="sheet"><div id="paper"></div><canvas id="ink"></canvas></div><nav class="rail" id="rail" aria-label="Intercalaires"></nav></div><div class="turn"><button id="pv">‹ Page précédente</button><button id="nx">Page suivante ›</button></div></main>
 
 <style>
 .cover{display:grid;grid-template-columns:1fr minmax(0,1.05fr);align-items:center;gap:10px;margin:-6px 0 6px}
@@ -225,6 +240,76 @@ label.ck{padding:6px 0;font-weight:600}
   <div class="stk" id="stk" hidden></div>
 </div>
 
+<style>
+/* Thème « carnet cuir » : couverture cuir + élastique, intercalaires pastel, pages crème */
+:root{--bg:light-dark(#ebe6f0,#2a2430);--hd:light-dark(#5b4a50,#efe4ea);--paper:#fffdfa;--ink:#5b4a50;--soft:#a08c93;--rose:#cf8d9d;--blush:#f6e1e6;--lilac:#ebe4f4;--mint:#e0f0e8;--peach:#f9e8de;--gold:#f4ead0;--line:#efe3e6;--lea:#5b3f30}
+body{font-family:Nunito,system-ui,sans-serif}
+.cov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--bg);perspective:2200px;transition:background .5s .6s,opacity .4s .75s}
+.cov.open{background:transparent;opacity:0;pointer-events:none}.cov.gone{display:none}
+body.shut{overflow:hidden}
+.lbook{position:relative;width:min(80vw,62vh);aspect-ratio:3/4}
+.leather{position:absolute;inset:0;border-radius:10px 26px 26px 10px;transform-origin:left center;transition:transform .8s cubic-bezier(.5,.05,.3,1) .3s;display:grid;place-items:center;
+background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16 0 0 0 0 .09 0 0 0 0 .05 0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),radial-gradient(120% 90% at 30% 20%,#7a5643,#5b3f30 55%,#3f2a20);
+box-shadow:inset 14px 0 18px -10px rgba(0,0,0,.55),inset -2px 0 0 rgba(255,255,255,.06),0 30px 50px -20px rgba(40,20,10,.6),0 6px 14px rgba(40,20,10,.35)}
+.leather::before{content:"";position:absolute;inset:14px 18px 14px 22px;border:2px dashed rgba(236,214,190,.28);border-radius:6px 18px 18px 6px}
+.charms{width:62%;height:auto}
+.mono{position:absolute;right:13%;bottom:7%;font:600 clamp(34px,7vh,58px) "Cormorant Garamond",serif;letter-spacing:.06em;background:linear-gradient(180deg,#fff1b5,#d9a937 45%,#a97a1b 60%,#f1cf6a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.hintc{position:absolute;bottom:7%;left:12%;font:15px "Special Elite",monospace;color:rgba(236,214,190,.55)}
+.strap{position:absolute;left:-1%;right:-2%;top:calc(50% - 9px);height:18px;border-radius:3px;background:linear-gradient(180deg,#1e1410,#3a2a22 45%,#21160f);box-shadow:0 3px 6px rgba(0,0,0,.45),0 -1px 3px rgba(0,0,0,.3);transition:transform .35s ease,opacity .35s}
+.charms{position:relative;z-index:1}
+.cov.open .strap{transform:translateX(40%);opacity:0}
+.cov.open .leather{transform:rotateY(-118deg)}
+header{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:0}
+.brand{font:28px "DM Serif Display",serif;color:var(--hd)}
+.today{background:var(--rose)}
+.tabs{gap:8px;padding:4px 16px 10px}
+.pill{flex:none;border:0;text-decoration:none;border-radius:999px;padding:8px 16px;min-height:40px;display:flex;align-items:center;font:15px "Special Elite",monospace;background:light-dark(#fff,#3b3140);color:var(--hd)}
+.pill.on{background:var(--blush);color:#5b4a50}
+.tabs .sp{flex:1}
+main{max-width:900px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;padding:12px 0 12px 12px;border-radius:14px 26px 26px 14px;
+background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .16 0 0 0 0 .09 0 0 0 0 .05 0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"),linear-gradient(90deg,#3f2a20,#6a4a3a 4%,#5b3f30);box-shadow:0 24px 40px -24px rgba(40,20,10,.6)}
+.sheet{border-radius:4px 10px 10px 4px;box-shadow:inset 10px 0 14px -12px rgba(90,60,50,.35),0 2px 3px rgba(40,20,10,.25);background:var(--paper)}
+#ink{border-radius:4px 10px 10px 4px}
+.sheet::before{background:repeating-linear-gradient(45deg,#f3dbe1 0 8px,#fbeef1 8px 16px);opacity:.85;width:120px}
+.rail{position:sticky;top:118px;display:flex;flex-direction:column;gap:3px;max-height:calc(100vh - 230px);overflow-y:auto;scrollbar-width:none;padding:8px 0}
+.rail a{flex:1 1 0;min-height:38px;max-height:74px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;text-decoration:none;font:12px "Special Elite",monospace;color:#6d5a60;background:#f6dfe5;border-radius:0 10px 10px 0;margin-right:8px;box-shadow:1px 1px 2px rgba(40,20,10,.3);border:1px solid rgba(255,255,255,.6);border-left:0;transition:margin .2s}
+.rail a.w{background:#fffaf7}
+.rail a.on{background:#ecc7d0;margin-right:0;font-weight:700;color:#4f3d43}
+.turn button{font-family:"Special Elite",monospace;font-weight:400}
+h1.ttl,h2.script,.cover h1{font-family:"DM Serif Display",serif;font-weight:400;color:#5b4a50}
+h1.ttl{font-size:clamp(34px,6vw,46px)}h2.script{font-size:30px}
+.cover h1{font-size:clamp(70px,13vw,112px);color:#cf8d9d}
+.cover .name{font-family:"Dancing Script",cursive;color:#b39ac9}
+.mono-in{max-width:240px;font-size:15px!important}
+.sub,.cover .lead,.cover .kick{font-family:"Special Elite",monospace;font-weight:400;color:var(--soft)}
+.card{background:#fff;border:1px solid #f2e8ea;border-radius:14px;box-shadow:0 1px 2px rgba(120,80,90,.06)}
+.card h3{display:block;margin:0 0 10px;padding:0;background:none;border-radius:0;font:15px/1.3 "Special Elite",monospace;text-transform:uppercase;color:#5b4a50;text-align:center}
+.card h3::after{content:"";display:block;width:56px;height:7px;margin:5px auto 0;border-radius:4px;background:var(--cc,var(--blush))}
+input.ln,textarea,.cell textarea{font-family:"Patrick Hand",cursive;font-size:19px;color:#5b4a50}
+input.big{font-size:22px;color:#cf8d9d}
+textarea{background:repeating-linear-gradient(#fff 0 31px,#f3eaec 31px 32px);border-color:#f0e4e7}
+input.ln{border-bottom:1px solid #f0e4e7}
+.ck input[type=checkbox]{border-radius:50%;border:1.5px solid #c9bcc0;width:22px;height:22px}
+.ck input[type=checkbox]:checked{background:#fff;border-color:#a08c93}
+.ck input[type=checkbox]:checked::after{border-color:#7d6a70;width:6px;height:11px}
+.dot{border-color:#dcc9ce}.dot[data-v="1"]{background:#e3b3c0;border-color:#e3b3c0}
+.pk{border-color:#e8d5da;font-family:"Patrick Hand",cursive;font-size:18px;font-weight:400}
+.pk.on{background:#ecc7d0;color:#4f3d43;border-color:#ecc7d0}
+.aff{background:linear-gradient(120deg,#f8e8ec,#efe9f6)}
+.aff p{font-family:"Patrick Hand",cursive;font-size:25px;color:#7d5a68}
+.mini{border-color:#f2e8ea}.mini .mh{font:22px "DM Serif Display",serif;color:#5b4a50}
+.mg a.fer{background:#f4ead0}.mg a.fete{background:#ebe4f4}.mg a.td{outline-color:#cf8d9d}
+.cell{border-color:#f2e8ea}.cell.we{background:#fffafa}.cell.fer{background:#fdf8ec}
+.cell a,.wday a,.hr span,.evl span{color:#cf8d9d}
+.nav a{background:#f6e1e6}
+.index a{background:var(--cc,#f6e1e6)}
+.bk button,.bk label,.go{background:#cf8d9d}
+.seg button.on,.tl.on{background:#cf8d9d}
+.ntabs a{background:#f6e1e6}.ntabs a.on{background:#cf8d9d}
+.bk1[data-v="1"]{background:#f1dfa8;border-color:#e0c27a}
+@media(max-width:600px){.book{grid-template-columns:minmax(0,1fr) 34px;padding:8px 0 8px 8px}.rail a{font-size:11px;margin-right:5px}main{padding:0 8px}}
+</style>
 <script>
 {
 const Y=2027,LS='agenda2027-v1';
@@ -275,12 +360,12 @@ const MOODS=[[1,'Difficile'],[2,'Bof'],[3,'Ça va'],[4,'Bien'],[5,'Rayonnante']]
 const V={};
 V.accueil=()=>`
 <div class="cover"><div><p class="kick">Mon année</p><h1 class="script">2027</h1>
-<input class="name" data-k="nom" data-def="Alicia" placeholder="Ton prénom" aria-label="Prénom"><p class="lead">Agenda, journal & carnet de motivation</p></div>
+<input class="name" data-k="nom" data-def="Alicia" placeholder="Ton prénom" aria-label="Prénom"><label class="lab" style="display:block;margin-top:6px">Initiales sur la couverture</label><input class="ln mono-in" data-k="mono" data-def="AP" placeholder="Initiales de la couverture" aria-label="Initiales de la couverture" maxlength="3"><p class="lead">Agenda, journal & carnet de motivation</p></div>
 <svg viewBox="0 0 400 380" role="img" aria-label="Bouquet de tulipes">
 <defs><radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd6e3"/><stop offset="1" stop-color="#ffd6e3" stop-opacity="0"/></radialGradient>
-<linearGradient id="tp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff9fbe"/><stop offset="1" stop-color="#e86a92"/></linearGradient>
-<linearGradient id="tl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6d7f7"/><stop offset="1" stop-color="#b89be0"/></linearGradient>
-<linearGradient id="tc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe3d1"/><stop offset="1" stop-color="#ffb894"/></linearGradient>
+<linearGradient id="tp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f9cfd9"/><stop offset="1" stop-color="#e2a1b2"/></linearGradient>
+<linearGradient id="tl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#efe7f8"/><stop offset="1" stop-color="#cbb9e6"/></linearGradient>
+<linearGradient id="tc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fdeee4"/><stop offset="1" stop-color="#f1c9b2"/></linearGradient>
 <g id="tu"><path d="M-26 0C-30-34-14-52 0-58 14-52 30-34 26 0 18 14-18 14-26 0Z"/><path d="M-26 0C-22-30-10-40 0-42 10-40 22-30 26 0" fill="#fff" opacity=".25"/><path d="M0-58C-6-40-6-14 0 8" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/></g>
 <g id="sp"><path d="M0-10L2.5-2.5 10 0 2.5 2.5 0 10-2.5 2.5-10 0-2.5-2.5Z" fill="#f6c96b"/></g></defs>
 <circle cx="200" cy="170" r="170" fill="url(#gl)"/>
@@ -404,8 +489,17 @@ return{v:'accueil',k:'accueil'}}
 const TABS=[['accueil','Accueil','var(--blush)'],['annee','Année','var(--gold)'],['mois','Mois','var(--blush)'],['semaine','Semaine','var(--lilac)'],['jour','Jour','var(--peach)'],['maman','Maman','var(--peach)'],['glow','Glow up','var(--blush)'],['motivation','Motivation','var(--gold)'],['spiritualite','Vie spirituelle','var(--lilac)'],['bonheur','Happiness','var(--mint)'],['notes','Notes','var(--mint)']];
 const tabs=document.getElementById('tabs'),paper=document.getElementById('paper'),sheet=document.getElementById('sheet');
 function drawTabs(){const href={mois:'mois-'+(ctx.getMonth()+1),semaine:'semaine-'+wOf(ctx),jour:'jour-'+dkey(ctx),notes:'notes-1'};
-tabs.innerHTML=TABS.map(([v,l,c])=>`<a href="#${href[v]||v}" style="--tc:${c}" class="${route.v===v?'on':''}">${l}</a>`).join('');
-const on=tabs.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
+tabs.innerHTML=`<button class="pill" id="close">Fermer le carnet</button><span class="sp"></span>`+[['mois','Mois'],['semaine','Semaine'],['jour','Jour']].map(([v,l])=>`<a class="pill ${route.v===v?'on':''}" href="#${href[v]}">${l}</a>`).join('');
+const cal=['mois','semaine','jour'].includes(route.v),act=cal?'mois-'+(ctx.getMonth()+1):route.v==='notes'?'notes-1':route.k;
+const R=[['accueil','♡'],['annee','2027'],...MS.map((m,i)=>['mois-'+(i+1),m]),['maman','Maman'],['glow','Glow'],['motivation','Motiv.'],['spiritualite','Foi'],['bonheur','Joie'],['notes-1','Notes']];
+rail.innerHTML=R.map(([h,l],i)=>`<a href="#${h}" class="${h===act?'on':''} ${i%2?'w':''}">${l}</a>`).join('');
+const on=rail.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})}
+const MS=['JAN','FÉV','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'],rail=document.getElementById('rail');
+const cov=document.getElementById('cover');
+function showCover(){const m=(pg('accueil').f.mono??'AP').trim();document.getElementById('mono').textContent=m;cov.classList.remove('open','gone');document.body.classList.add('shut')}
+function openCover(){if(cov.classList.contains('open'))return;cov.classList.add('open');document.body.classList.remove('shut');setTimeout(()=>cov.classList.add('gone'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:1150)}
+cov.addEventListener('click',openCover);cov.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openCover()});
+tabs.addEventListener('click',e=>{if(e.target.id==='close')showCover()});
 function render(){route=parse();key=route.k;if(route.v==='jour')ctx=parseK(route.a);if(route.v==='mois'&&ctx.getMonth()!==route.a-1)ctx=new Date(Y,route.a-1,1);
 if(route.v==='semaine'&&wOf(ctx)!==route.a){const s=wStart(route.a);ctx=s.getFullYear()<Y?new Date(Y,0,1):s}
 if(flipDir){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)leaf(flipDir);flipDir=0}
@@ -511,7 +605,7 @@ for(const d of snap.docs){const v=d.data();if(!v)continue;seen[d.id]=v.ts||0;if(
 coll=c;st.textContent='Enregistré dans ton compte';for(const k in S)if((S[k].ts||0)>(seen[k]||0))queue(k);
 if(ch){saveLocalNow();if(!paper.contains(document.activeElement))render()}}catch(e){coll=null}})();
 
-render();
+render();showCover();
 }
 </script>
 </body>
