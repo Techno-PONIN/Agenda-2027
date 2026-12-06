@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=DM+Serif+Display&family=Special+Elite&family=Patrick+Hand&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=DM+Serif+Display&family=Special+Elite&family=Patrick+Hand&family=Cormorant+Garamond:wght@600&family=Parisienne&family=Quicksand:wght@500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tendre, joyeux, carnet intime d'une maman qui prend soin d'elle
    IDEA: un planner papier à intercalaires pastel, avec washi tape, qu'on remplit au Pencil
@@ -238,6 +238,7 @@ label.ck{padding:6px 0;font-weight:600}
   <button class="pi" id="stkb" title="Stickers"><svg viewBox="0 0 24 24"><path d="M12 20C5 15 4 10 6.5 7.5 8.6 5.4 11 6.5 12 8.5 13 6.5 15.4 5.4 17.5 7.5 20 10 19 15 12 20Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <div class="sep"></div>
   <div id="pens"></div>
+  <button class="pi" id="colb" title="Couleur du stylo"><i class="cdot"></i></button>
   <div class="sep"></div>
   <div class="szs"><button class="sz" data-sz="1.6" aria-label="Fin"><i style="width:4px;height:4px"></i></button><button class="sz on" data-sz="3" aria-label="Moyen"><i style="width:8px;height:8px"></i></button><button class="sz" data-sz="5.5" aria-label="Épais"><i style="width:13px;height:13px"></i></button></div>
   <div class="sep"></div>
@@ -246,6 +247,7 @@ label.ck{padding:6px 0;font-weight:600}
   <button class="pi" id="clr" title="Effacer les dessins de la page"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </aside>
 <div class="stk" id="stk" hidden></div>
+<div class="stk cols" id="cols" hidden></div>
 <div id="toast" hidden></div>
 
 <style>
@@ -387,7 +389,7 @@ body.inkmode .it{pointer-events:none}
 textarea{background:repeating-linear-gradient(transparent 0 31px,#f3eaec 31px 32px);border:0;border-radius:0;padding:0 2px}
 input.ln{border-bottom:1px solid #f3eaec}
 .cover{display:block;margin:0}.cover h1{color:#5b4a50;font-size:clamp(56px,10vw,84px)}
-.blank{height:420px}
+
 .kick{font:14px "Special Elite",monospace;color:#a08c93;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
 .tdj{margin:14px 0;padding:14px 0;border-top:1px solid #f1e7ea;border-bottom:1px solid #f1e7ea}
 .tdjh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -409,6 +411,21 @@ input.ln{border-bottom:1px solid #f3eaec}
 .pgn{display:flex;align-items:center;gap:6px;font:14px "Special Elite",monospace;color:#a08c93}
 .pgn a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f6e1e6;text-decoration:none;color:#5b4a50;font-size:20px}.pgn a.dis{visibility:hidden}
 .mini,.cell,.wday{background:transparent}
+
+.blank{height:150px}
+.cover .name{display:block;width:100%;max-width:420px;border:0;border-bottom:1px solid #f3eaec;background:transparent;font-size:40px;padding:4px 2px;margin:4px 0 6px}
+.perso .lab2{display:block}.perso .mono-in{max-width:120px}
+.perso summary{font:13px "Special Elite",monospace;color:#b3a2a8;cursor:pointer;padding:6px 0;min-height:36px}
+.swrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.swc{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--s);box-shadow:0 0 0 1px #e8dde1;padding:0}
+.swc.on{box-shadow:0 0 0 2px #b8697d}
+.fontp .pk{font-size:19px;padding:6px 12px}
+.ntools{margin:6px 0 10px}
+.ntext{display:block;width:100%;height:1150px;border:0;padding:0 4px;line-height:32px;background:repeating-linear-gradient(transparent 0 31px,#f1e2e7 31px 32px)}
+.ntext[data-bg=p]{background:radial-gradient(circle,#ecc9d3 1.2px,transparent 1.5px) 0 0/24px 24px}
+.ntext[data-bg=u]{background:transparent}
+.cdot{display:block;width:22px;height:22px;border-radius:50%;background:#4a3a40;box-shadow:0 0 0 2px #fff,0 0 0 3px #e8dde1}
+.cols{width:min(300px,calc(100vw - 92px))}.cgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:6px 0 10px}.cgrid .swc{width:28px;height:28px}
 </style>
 <script>
 {
@@ -473,12 +490,18 @@ const P=(g,o)=>`<div class="picks">${o.map(([v,l])=>`<button class="pk" data-p="
 const card=(t,b,c='')=>`<section class="card ${c}"><h3>${t}</h3>${b}</section>`;
 const g2=(...a)=>`<div class="grid2">${a.join('')}</div>`;
 const navb=(prev,next,mid)=>`<div class="nav"><a href="#${prev||''}" class="${prev?'':'dis'}" aria-label="Précédent">‹</a><div class="t">${mid}</div><a href="#${next||''}" class="${next?'':'dis'}" aria-label="Suivant">›</a></div>`;
+const SOFT=['#5b4a50','#3d3236','#7a6a70','#cf8d9d','#e8a0b4','#f4b6c6','#f5a89a','#f7c8b0','#e3c27a','#a8d5ba','#7fb8a4','#a9c4eb','#b5d8f0','#cdb8ea','#b8a1d9','#c9a27e'];
+const FONTS={main:['Patrick Hand',20,'Manuscrite'],cursive:['Dancing Script',25,'Cursive'],elegante:['Parisienne',26,'Élégante'],douce:['Quicksand',18,'Douce'],arial:['Arial,Helvetica,sans-serif',18,'Arial'],machine:['Special Elite',17,'Machine']};
+const SW=(g,cols)=>`<div class="swrow">${cols.map(c=>`<button class="swc" data-p="${g}" data-v="${c}" style="--s:${c}" aria-label="Couleur"></button>`).join('')}</div>`;
+const FP=(g)=>`<div class="picks fontp">${Object.entries(FONTS).map(([k,[f,,l]])=>`<button class="pk" data-p="${g}" data-v="${k}" style="font-family:${f}">${l}</button>`).join('')}</div>`;
 const MOODS=[[1,'Difficile'],[2,'Bof'],[3,'Ça va'],[4,'Bien'],[5,'Rayonnante']];
 
 /* ---------- vues ---------- */
 const V={};
 V.accueil=()=>`
-<div class="cover"><p class="kick">Mon année</p><h1 class="script">2027</h1></div>
+<div class="cover"><p class="kick">Mon année</p><h1 class="script">2027</h1>
+<input class="name" data-k="nom" placeholder="Ton prénom" aria-label="Prénom">
+<details class="perso"><summary>Couleur et style de mon prénom · initiales de la couverture</summary>${SW('ncol',SOFT)}${FP('nfont')}<label class="lab2" for="mono-in">Initiales sur la couverture en cuir</label><input id="mono-in" class="ln mono-in" data-k="mono" data-def="AP" maxlength="3" aria-label="Initiales de la couverture"></details></div>
 <div class="blank" aria-label="Espace libre à décorer"></div>
 ${g2(card("Mon mot de l'année",I('mot','Douceur, confiance…','big')),card('Ma devise 2027',I('devise',"Une phrase qui me porte toute l'année")))}
 ${card('Ce que je veux ressentir cette année',T('ressentir','Sereine, fière de moi, entourée, rayonnante…',3),'c-lilac')}
@@ -585,16 +608,16 @@ const cname=c=>(pg('carnets').f['n'+c]||'').trim();
 const shelf=c=>`<div class="shelf">${NBC.map((col,i)=>`<div class="nb ${i+1===c?'on':''}" data-open="notes-${i+1}-1" style="--c:${col}"><span class="flap"></span><input class="nbl" data-k="n${i+1}" data-pg="carnets" placeholder="Titre…" aria-label="Titre du carnet ${i+1}" maxlength="24"></div>`).join('')}<div class="nb guide ${route.v==='guide'?'on':''}" data-open="guide" style="--c:#fff"><span class="flap"></span><span class="nbl ro">Mode d'emploi</span></div></div>`;
 V.notes=([c,p])=>`<p class="kick">Mes carnets</p>${shelf(c)}
 <div class="cpage" style="--c:${NBC[c-1]}"><div class="crow"><h2>${(cname(c)||'Carnet '+c).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')}</h2><span class="pgn"><a href="#notes-${c}-${p-1}" class="${p>1?'':'dis'}" aria-label="Page précédente">‹</a> page ${p} / 10 <a href="#notes-${c}-${p+1}" class="${p<10?'':'dis'}" aria-label="Page suivante">›</a></span></div>
-${P('fond',[['l','Lignes'],['p','Points'],['u','Uni']])}<div class="free tall"></div></div>`;
+<div class="ntools">${P('fond',[['l','Lignes'],['p','Points'],['u','Uni']])}${FP('font')}${SW('tcol',SOFT)}</div><textarea class="ntext" data-k="txt" aria-label="Écrire au clavier ou au Pencil" placeholder="Écris ici au clavier, ou au Pencil avec un stylo de la planche…"></textarea></div>`;
 
 V.guide=()=>`<p class="kick">Mes carnets</p>${shelf(0)}<div class="gd">
 <div class="gift"><h2 class="script">Pour toi, Alicia</h2><p>Voici ton agenda, rien que pour toi : pour organiser tes journées, prendre soin de toi, garder les jolis moments avec notre fils et nourrir ta relation avec Jéhovah.</p><p class="sig">Avec tout mon amour, Gilles</p></div>
-<section class="card"><h3>Installer et ouvrir</h3><ol><li>Dans Safari, touche <kbd>Partager</kbd> puis <kbd>Sur l'écran d'accueil</kbd> : l'icône rose « 2027 » s'ouvre comme une appli.</li><li>Dans Réglages › Apple Pencil, active <kbd>Griffonner</kbd> pour écrire à la main dans les cases.</li><li>Touche le carnet en cuir pour l'ouvrir ; <kbd>Fermer le carnet</kbd> le referme.</li><li>La première page est blanche : décore-la avec tes photos et tes stickers.</li></ol></section>
+<section class="card"><h3>Installer et ouvrir</h3><ol><li>Dans Safari, touche <kbd>Partager</kbd> puis <kbd>Sur l'écran d'accueil</kbd> : l'icône rose « 2027 » s'ouvre comme une appli.</li><li>Dans Réglages › Apple Pencil, active <kbd>Griffonner</kbd> pour écrire à la main dans les cases.</li><li>Touche le carnet en cuir pour l'ouvrir ; <kbd>Fermer le carnet</kbd> le referme.</li><li>Sur la première page, écris ton prénom et choisis sa couleur et son style. L'espace blanc en dessous est pour tes photos et tes stickers.</li></ol></section>
 <section class="card c-lilac"><h3>Se repérer et feuilleter</h3><p>Les <b>intercalaires</b> à droite t'emmènent partout : ♡ accueil, 2027, chaque mois de décembre 2026 à décembre 2027, puis Maman, Glow, Motiv., Foi, Joie et Notes. Chaque mois commence par ton <b>vision board</b> rose, puis la page du mois.</p><p>Fais glisser ton doigt vers la gauche pour tourner la page, vers la droite pour revenir. En haut, <kbd>Mois</kbd>, <kbd>Semaine</kbd>, <kbd>Jour</kbd> et <kbd>Aujourd'hui</kbd> t'ouvrent à la bonne date.</p></section>
-<section class="card c-peach"><h3>Écrire</h3><p>La planche d'outils est à gauche. <kbd>Aa</kbd> : écris au Pencil dans les cases, l'iPad transforme ton écriture en texte (raye un mot en zigzag pour l'effacer).</p><p>Touche un <b>stylo</b> pour écrire librement sur la page : plumes, stylos, feutres, crayon, surligneurs et gomme. Les trois points choisissent l'épaisseur, la flèche annule, la main permet de dessiner au doigt, la poubelle efface les dessins de la page (touche deux fois).</p></section>
+<section class="card c-peach"><h3>Écrire</h3><p>La planche d'outils est à gauche. <kbd>Aa</kbd> : écris au Pencil dans les cases, l'iPad transforme ton écriture en texte (raye un mot en zigzag pour l'effacer).</p><p>Touche un <b>stylo</b> pour écrire librement sur la page : plumes, stylos, feutres, crayon, surligneurs et gomme. Le rond de couleur ouvre plein de couleurs (classiques et pastel), les trois points choisissent l'épaisseur, la flèche annule, la main permet de dessiner au doigt, la poubelle efface les dessins de la page (touche deux fois).</p></section>
 <section class="card c-mint"><h3>Photos et stickers</h3><p>L'icône <b>photo</b> ouvre ta galerie : choisis une image, elle se colle sur la page. Tu peux aussi faire glisser une photo depuis Safari directement sur ton carnet.</p><p>Le <b>cœur</b> ouvre la boîte de stickers : touche-en un pour le coller.</p><p>Touche une photo ou un sticker pour le sélectionner : fais-le glisser pour le déplacer, tire le rond rose en bas à droite pour l'agrandir, le rond du haut pour le tourner, et × pour l'enlever. Touche ailleurs pour terminer.</p></section>
 <section class="card c-gold"><h3>Le texte du jour</h3><p>Sur chaque page Jour, touche <kbd>Lire sur le site</kbd> : le texte du jour s'ouvre à la bonne date. Sélectionne le verset, <kbd>Copier</kbd>, reviens et touche <kbd>Coller le verset</kbd>. Note tes réflexions dans le cadre en dessous.</p></section>
-<section class="card"><h3>Mes carnets</h3><p>Dans Notes, chaque petit carnet à rabat a sa couleur. Écris son titre sur l'étiquette (recettes, réunions, idées…), puis touche le carnet pour l'ouvrir et écrire dedans. Chaque carnet a 10 pages.</p></section>
+<section class="card"><h3>Mes carnets</h3><p>Dans Notes, chaque petit carnet à rabat a sa couleur. Écris son titre sur l'étiquette (recettes, réunions, idées…), puis touche le carnet pour l'ouvrir. Dedans, tu peux écrire au clavier (choisis la police et la couleur) ou au Pencil avec un stylo de la planche, les deux à la fois. Chaque carnet a 10 pages.</p></section>
 <section class="card c-lilac"><h3>Garder tes notes en sécurité</h3><p>Tout s'enregistre tout seul, uniquement sur ton iPad. Une fois par mois, sur la page ♡ Accueil, touche <kbd>Copier ma sauvegarde</kbd> et colle-la dans l'appli Notes. Pour la récupérer : colle-la dans la case de l'accueil puis <kbd>Restaurer depuis le texte collé</kbd>.</p></section>
 <p class="end">Belle année, ma chérie ♡</p></div>`;
 
@@ -633,6 +656,8 @@ paper.querySelectorAll('[data-k]').forEach(el=>{const v=pg(el.dataset.pg||key).f
 paper.querySelectorAll('[data-c]').forEach(el=>el.dataset.v=f[el.dataset.c]||0);
 paper.querySelectorAll('[data-p]').forEach(el=>el.classList.toggle('on',String(f[el.dataset.p])===el.dataset.v));
 const fr=paper.querySelector('.free.tall');if(fr)fr.dataset.bg=f.fond||'l';
+const nt=paper.querySelector('.ntext');if(nt){const [ff,fs]=FONTS[f.font||'main'];nt.style.fontFamily=ff;nt.style.fontSize=fs+'px';nt.style.color=f.tcol||'#5b4a50';nt.dataset.bg=f.fond||'l'}
+const nm=paper.querySelector('.name');if(nm){const [ff]=FONTS[f.nfont||'cursive'];nm.style.fontFamily=ff;nm.style.color=f.ncol||'#cf8d9d'}
 paper.querySelectorAll('[data-slot]').forEach(async el=>{const v=f[el.dataset.slot],un=paper.querySelector(`[data-unslot="${el.dataset.slot}"]`);el.textContent='';
 if(v){const s=await srcOf(v);if(s){const im=document.createElement('img');im.src=s;im.alt='';el.appendChild(im);if(un)un.hidden=false;return}}
 const sp=document.createElement('span');sp.textContent='Touche ici pour ajouter ta photo ou ton image ♡';el.appendChild(sp);if(un)un.hidden=true})}
@@ -747,7 +772,8 @@ let penKind='pen',mode='text',tool='pen',color='#4a3a40',size=3,finger=false,cur
 const COLS=['#4a3a40','#cf8d9d','#a98bc9','#7fb8a4','#d9a75a','#7d9fd0','#b8956a'];
 function sizeInk(){dpr=Math.min(devicePixelRatio||1,2);W=sheet.clientWidth;H=sheet.scrollHeight;for(const c of [ink,live]){c.style.height=H+'px';c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}redraw();renderItems()}
 const u=()=>W/U;
-function pts(s,k){const p=s.p,n=p.length/3,o=[],pm=s.v?99:9;for(let i=0;i<n;i++){let x=p[3*i],y=p[3*i+1];if(i>0&&i<n-1){x=(p[3*i-3]+2*x+p[3*i+3])/4;y=(p[3*i-2]+2*y+p[3*i+4])/4}o.push([x*k,y*k,p[3*i+2]/pm])}return o}
+function pts(s,k){const p=s.p,n=p.length/3,pm=s.v?99:9;let o=[];for(let i=0;i<n;i++)o.push([p[3*i]*k,p[3*i+1]*k,p[3*i+2]/pm]);
+for(let pass=0;pass<(s.v?3:1);pass++)o=o.map((q,i)=>i===0||i===n-1?q:[(o[i-1][0]+2*q[0]+o[i+1][0])/4,(o[i-1][1]+2*q[1]+o[i+1][1])/4,q[2]]);return o}
 function outline(c,s,k){const P=pts(s,k),n=P.length,base=s.w*k,ws=[];let pw=null;
 for(let i=0;i<n;i++){const [x,y,pr]=P[i],j=Math.min(i+1,n-1),h=Math.max(i-1,0),dx=P[j][0]-P[h][0],dy=P[j][1]-P[h][1];let w;
 if(s.t==='f'){const a=Math.atan2(dy,dx);w=base*(.22+1.35*Math.abs(Math.sin(a-Math.PI/4)))*(.75+pr*.5)}else w=base*(.35+pr*1.15);
@@ -777,7 +803,7 @@ ink.addEventListener('pointerdown',e=>{if(mode!=='ink'||(e.pointerType==='touch'
 if(tool==='era'){erasing={};eraseAt(x,y);return}
 const mul=tool==='hl'?6:tool==='plume'?1.3:penKind==='feutre'?1.7:penKind==='crayon'?.7:1;cur={t:tool==='hl'?'h':tool==='plume'?'f':'p',v:2,c:color,w:+((size*mul)/u()).toFixed(1),p:[x,y,p]};if(penKind==='crayon')cur.a=.75;drawLive()});
 ink.addEventListener('pointermove',e=>{if(!cur&&!erasing)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-for(const ev of (evs.length?evs:[e])){const [x,y,p]=pt(ev);if(erasing){eraseAt(x,y);continue}const q=cur.p,n=q.length;if(Math.abs(q[n-3]-x)+Math.abs(q[n-2]-y)<3)continue;q.push(x,y,p)}
+for(const ev of (evs.length?evs:[e])){const [x,y,p]=pt(ev);if(erasing){eraseAt(x,y);continue}const q=cur.p,n=q.length,sx2=Math.round(q[n-3]+(x-q[n-3])*.45),sy2=Math.round(q[n-2]+(y-q[n-2])*.45);if(Math.abs(q[n-3]-sx2)+Math.abs(q[n-2]-sy2)<3)continue;q.push(sx2,sy2,p)}
 if(cur&&!raf)raf=requestAnimationFrame(drawLive)});
 const end=()=>{if(cur){snap();pg(key).ink.push(cur);drawS(cur);cur=null;lx.setTransform(dpr,0,0,dpr,0,0);lx.clearRect(0,0,W,H);touch(key)}erasing=false};
 ink.addEventListener('pointerup',end);ink.addEventListener('pointercancel',end);
@@ -792,14 +818,20 @@ const penSvg=(t,c)=>{const nib={plume:`<path d="M40 7l12 4-12 4z" fill="#5b5257"
 return `<svg viewBox="0 0 54 22"><rect x="2" y="5" width="${t==='era'?38:38}" height="12" rx="3" fill="#fff" stroke="#e7dfe2"/><rect x="6" y="5" width="4" height="12" fill="${c}"/>${nib}</svg>`};
 document.getElementById('pens').innerHTML=PENS.map(([t,c,l],i)=>`<button class="pen" data-pen="${i}" title="${l}" aria-label="${l}">${penSvg(t,c)}</button>`).join('');
 let penI=-1;
+const PCOLS=[['Classiques',['#3d3236','#6b6b6b','#2f5fa8','#c0392b','#2e7d5b','#7a5230','#6a3fa0','#d4791c']],['Pastel',['#e8a0b4','#f4b6c6','#f5a89a','#f7c8b0','#f3e3a1','#c8e6c9','#a8d5ba','#b5d8f0','#a9c4eb','#cdb8ea','#b8a1d9','#e2c2e9','#d9c3b0','#c9a27e','#e7d1d6','#ffffff']]];
+const colsEl=document.getElementById('cols'),colb=document.getElementById('colb');
+colsEl.innerHTML=PCOLS.map(([t,cs])=>`<p class="lab2">${t}</p><div class="cgrid">${cs.map(c=>`<button class="swc" data-pc="${c}" style="--s:${c}" aria-label="Couleur"></button>`).join('')}</div>`).join('');
+const showCol=()=>colb.querySelector('.cdot').style.background=color;
+colsEl.addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;color=b.dataset.pc;showCol();colsEl.hidden=true;colb.classList.remove('on');if(mode!=='ink'||tool==='era'){const pb=pal.querySelector('[data-pen="2"]');tool='pen';penKind='pen';pal.querySelectorAll('.pen').forEach(x=>x.classList.toggle('on',x===pb));setMode('ink')}});
 function setMode(m){mode=m;pal.querySelector('[data-mode]').classList.toggle('on',m==='text');document.body.classList.toggle('inkmode',m==='ink');
 if(m==='text'){penI=-1;pal.querySelectorAll('.pen').forEach(x=>x.classList.remove('on'))}ink.style.touchAction=finger&&m==='ink'?'none':'';if(m==='ink'){sel=null;renderItems()}updUndo()}
 function updUndo(){document.getElementById('undo').disabled=!hist.length}
 pal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.mode)setMode('text');
-if(b.dataset.pen!==undefined){penI=+b.dataset.pen;const [t,c]=PENS[penI];tool=t==='plume'?'plume':t==='hl'?'hl':t==='era'?'era':'pen';color=c;penKind=t;pal.querySelectorAll('.pen').forEach(x=>x.classList.toggle('on',x===b));setMode('ink')}
+if(b.dataset.pen!==undefined){penI=+b.dataset.pen;const [t,c]=PENS[penI];tool=t==='plume'?'plume':t==='hl'?'hl':t==='era'?'era':'pen';color=c;penKind=t;pal.querySelectorAll('.pen').forEach(x=>x.classList.toggle('on',x===b));showCol();setMode('ink')}
 if(b.id==='photo'){pick=null;fileIn.click()}
-if(b.id==='stkb'){stkEl.hidden=!stkEl.hidden;b.classList.toggle('on',!stkEl.hidden)}
+if(b.id==='colb'){colsEl.hidden=!colsEl.hidden;b.classList.toggle('on',!colsEl.hidden);stkEl.hidden=true}
+if(b.id==='stkb'){colsEl.hidden=true;stkEl.hidden=!stkEl.hidden;b.classList.toggle('on',!stkEl.hidden)}
 if(b.dataset.sz){size=+b.dataset.sz;pal.querySelectorAll('[data-sz]').forEach(x=>x.classList.toggle('on',x===b))}
 if(b.id==='undo'&&hist.length){pg(key).ink=JSON.parse(hist.pop());redraw();touch(key);updUndo()}
 if(b.id==='finger'){finger=!finger;b.classList.toggle('on',finger);ink.style.touchAction=finger&&mode==='ink'?'none':'';toast(finger?'Dessin au doigt activé':'Le doigt fait défiler la page')}
