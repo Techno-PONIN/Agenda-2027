@@ -49,6 +49,23 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 
 <style>
 main{max-width:860px;margin:18px auto 0;padding:0 16px}
+.flip{position:fixed;z-index:15;perspective:2400px;pointer-events:none}
+.leaf{position:absolute;inset:0;overflow:hidden;border-radius:22px;backface-visibility:hidden;will-change:transform}
+.leaf.fw{transform-origin:left center;animation:fw .62s cubic-bezier(.5,.05,.35,1) forwards}
+.leaf.bw{transform-origin:right center;animation:bw .62s cubic-bezier(.5,.05,.35,1) forwards}
+.leaf::after{content:"";position:absolute;inset:0;opacity:0;animation:sh .62s forwards}
+.leaf.fw::after{background:linear-gradient(90deg,rgba(90,25,60,0) 35%,rgba(90,25,60,.4))}
+.leaf.bw::after{background:linear-gradient(270deg,rgba(90,25,60,0) 35%,rgba(90,25,60,.4))}
+@keyframes fw{60%{transform:rotateY(-70deg);opacity:1}85%{opacity:1}to{transform:rotateY(-100deg);opacity:0}}
+@keyframes bw{60%{transform:rotateY(70deg);opacity:1}85%{opacity:1}to{transform:rotateY(100deg);opacity:0}}
+@keyframes sh{to{opacity:1}}
+@keyframes nope{25%{transform:translateX(8px)}75%{transform:translateX(-8px)}}
+.nope{animation:nope .25s 2}
+.turn{display:flex;justify-content:space-between;gap:10px;margin:14px 0 0}
+.turn button{border:0;background:light-dark(#fff,#3a2232);color:var(--hd);border-radius:14px;padding:10px 16px;min-height:46px;font-weight:800;box-shadow:0 6px 14px -10px rgba(120,40,80,.6);position:relative;overflow:hidden}
+.turn button::after{content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;background:linear-gradient(135deg,transparent 50%,var(--blush) 50%)}
+.turn #pv::after{right:auto;left:0;background:linear-gradient(225deg,transparent 50%,var(--blush) 50%)}
+.turn button:disabled{visibility:hidden}
 .sheet{position:relative;background:var(--paper);color:var(--ink);border-radius:22px;box-shadow:0 1px 0 #fff inset,0 18px 40px -18px rgba(150,60,100,.35),0 2px 6px rgba(150,60,100,.12);padding:34px clamp(16px,4vw,34px) 40px}
 .sheet::before{content:"";position:absolute;top:-12px;left:50%;width:150px;height:28px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(45deg,#f7b6c9 0 8px,#fbd3df 8px 16px);opacity:.9;border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.06)}
 #ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;border-radius:22px}
@@ -91,7 +108,7 @@ label.ck{padding:6px 0;font-weight:600}
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .links a{font-weight:700;color:var(--rose)}
 </style>
-<main><div class="sheet" id="sheet"><div id="paper"></div><canvas id="ink"></canvas></div></main>
+<main><div class="sheet" id="sheet"><div id="paper"></div><canvas id="ink"></canvas></div><div class="turn"><button id="pv">‹ Page précédente</button><button id="nx">Page suivante ›</button></div></main>
 
 <style>
 .cover{display:grid;grid-template-columns:1fr minmax(0,1.05fr);align-items:center;gap:10px;margin:-6px 0 6px}
@@ -391,7 +408,8 @@ tabs.innerHTML=TABS.map(([v,l,c])=>`<a href="#${href[v]||v}" style="--tc:${c}" c
 const on=tabs.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}
 function render(){route=parse();key=route.k;if(route.v==='jour')ctx=parseK(route.a);if(route.v==='mois'&&ctx.getMonth()!==route.a-1)ctx=new Date(Y,route.a-1,1);
 if(route.v==='semaine'&&wOf(ctx)!==route.a){const s=wStart(route.a);ctx=s.getFullYear()<Y?new Date(Y,0,1):s}
-paper.innerHTML=V[route.v](route.a);fill();drawTabs();hist=[];updUndo();sizeInk();window.scrollTo(0,0)}
+if(flipDir){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)leaf(flipDir);flipDir=0}
+paper.innerHTML=V[route.v](route.a);fill();drawTabs();hist=[];updUndo();sizeInk();window.scrollTo(0,0);document.getElementById('pv').disabled=!neighbor(-1);document.getElementById('nx').disabled=!neighbor(1)}
 function fill(){const f=pg(key).f;
 paper.querySelectorAll('[data-k]').forEach(el=>{const v=f[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v??(el.dataset.def||'')});
 paper.querySelectorAll('[data-c]').forEach(el=>el.dataset.v=f[el.dataset.c]||0);
@@ -402,6 +420,29 @@ paper.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),p=e.targ
 if(c){const v=((+c.dataset.v||0)+1)%(+c.dataset.max+1);c.dataset.v=v;f[c.dataset.c]=v||undefined;touch(key)}
 if(p){const g=p.dataset.p;f[g]=String(f[g])===p.dataset.v?undefined:p.dataset.v;touch(key);fill()}});
 addEventListener('hashchange',render);
+/* ---------- feuilleter ---------- */
+let flipDir=0;
+const CHAIN=['accueil','annee','MOIS','maman','glow','motivation','spiritualite','bonheur',...Array.from({length:12},(_,i)=>'notes-'+(i+1))];
+function neighbor(dir){const v=route.v,a=route.a;
+if(v==='jour'){const d=addD(parseK(a),dir);return d.getFullYear()===Y?'jour-'+dkey(d):null}
+if(v==='semaine'){const n=a+dir;return n>=0&&n<=52?'semaine-'+n:null}
+if(v==='mois'){const m=a+dir;return m<1?'annee':m>12?'maman':'mois-'+m}
+const t=CHAIN[CHAIN.indexOf(route.k)+dir];return t==='MOIS'?(dir>0?'mois-1':'mois-12'):t||null}
+function flip(dir){const t=neighbor(dir);if(!t){sheet.classList.remove('nope');void sheet.offsetWidth;sheet.classList.add('nope');return}
+if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();flipDir=dir;location.hash=t}
+function leaf(dir){const r=sheet.getBoundingClientRect(),top=Math.max(r.top,0),h=Math.min(innerHeight,r.bottom)-top;if(h<=0)return;
+const ov=document.createElement('div');ov.className='flip';ov.style.cssText=`left:${r.left}px;top:${top}px;width:${r.width}px;height:${h}px`;
+const lf=document.createElement('div');lf.className='leaf '+(dir>0?'fw':'bw');
+const cl=sheet.cloneNode(true);cl.removeAttribute('id');cl.classList.remove('nope');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+cl.style.cssText=`position:absolute;left:0;top:${r.top-top}px;width:${r.width}px;margin:0`;
+const cv=cl.querySelector('canvas');if(cv){cv.style.cssText=`position:absolute;left:0;top:0;width:100%;height:${H}px;pointer-events:none`;try{cv.getContext('2d').drawImage(ink,0,0)}catch(e){}}
+lf.appendChild(cl);ov.appendChild(lf);document.body.appendChild(ov);const done=()=>ov.remove();lf.addEventListener('animationend',e=>{if(e.target===lf)done()});setTimeout(done,1000)}
+document.getElementById('pv').onclick=()=>flip(-1);document.getElementById('nx').onclick=()=>flip(1);
+let sx=0,sy=0,s0=0,sw=false;
+sheet.addEventListener('touchstart',e=>{const t=e.touches[0];sw=e.touches.length===1&&t.touchType!=='stylus'&&!(mode==='ink'&&finger)&&!e.target.closest('.scroll');if(sw){sx=t.clientX;sy=t.clientY;s0=Date.now()}},{passive:true});
+sheet.addEventListener('touchmove',e=>{if(e.touches.length>1)sw=false},{passive:true});
+sheet.addEventListener('touchend',e=>{if(!sw)return;sw=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>1.8*Math.abs(dy)&&Date.now()-s0<800)flip(dx<0?1:-1)},{passive:true});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)});
 document.getElementById('today').onclick=()=>{location.hash='jour-'+(inY?TODAY:Y+'0101')};
 
 /* ---------- encre / Pencil ---------- */
