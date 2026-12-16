@@ -594,6 +594,18 @@ background:repeating-linear-gradient(90deg,rgba(91,74,80,.55) 0 1px,transparent 
 .th canvas{background-color:#fffdfa}
 
 #pset{width:300px;padding:14px}#pset input[type=range]{width:100%;accent-color:#cf8d9d;height:30px}#pset canvas{display:block;margin:8px 0;border-radius:10px;box-shadow:0 0 0 1px #f1e6ea}#pset .okb{width:100%;height:auto}
+
+#gate{position:fixed;inset:0;z-index:95;background:rgba(235,225,235,.75);backdrop-filter:blur(10px);display:grid;place-items:center;padding:20px;transition:opacity .6s;overflow:hidden}
+#gate.out{opacity:0}
+.gcard{background:#fffdfb;border-radius:24px;padding:26px 24px;width:min(440px,100%);text-align:center;box-shadow:0 24px 60px -20px rgba(90,40,60,.55)}
+.glock{font-size:44px}.gcard h2{margin:6px 0;font:30px "DM Serif Display",serif;color:#5b4a50}.gcard p{font-size:17px;color:#7d6a70;margin:8px 0}
+#gtxt{width:100%;border:1.5px solid #f0d6dd!important;border-radius:14px!important;padding:10px 12px!important;font:20px "Patrick Hand",cursive;background:#fff!important;line-height:1.4!important;margin-top:6px}
+.gmsg{min-height:1.4em;color:#b8697d!important;font-weight:700}.gmsg.shake{animation:gsh .4s}
+@keyframes gsh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#gok{border:0;background:#cf8d9d;color:#fff;border-radius:999px;padding:12px 22px;font:16px Nunito,sans-serif;font-weight:800;min-height:46px;margin-top:4px}
+.ghearts{font-size:40px}
+.gh{position:absolute;bottom:-40px;font-size:30px;animation:gup 2.4s ease-in forwards;pointer-events:none}
+@keyframes gup{to{transform:translateY(-110vh) rotate(25deg);opacity:.2}}
 </style>
 <script>
 {
@@ -827,7 +839,20 @@ rail.innerHTML=R.map(([h,l],i)=>`<a href="#${h}" class="${h===act?'on':''} ${i%2
 const on=rail.querySelector('.on');if(on)on.scrollIntoView({block:'nearest'})}
 const cov=document.getElementById('cover');
 function showCover(){const m=(pg('accueil').f.mono??'AP').trim();document.getElementById('mono').textContent=m;cov.classList.remove('open','gone');document.body.classList.add('shut')}
-function openCover(){if(cov.classList.contains('open'))return;try{const lb=+localStorage.getItem('agenda2027-lastbk')||0;if(Object.keys(S).length>4&&Date.now()-lb>30*864e5)setTimeout(()=>toast('Pense à sauvegarder ton agenda : ♡ Accueil › Enregistrer dans Fichiers'),1500)}catch(x){}cov.classList.add('open');document.body.classList.remove('shut');setTimeout(()=>cov.classList.add('gone'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:1150)}
+/* ---------- petite blague de Gilles (à retirer quand il le dira) ---------- */
+const PRANK=true;
+function prankGate(){let ok=false;try{ok=sessionStorage.getItem('agenda2027-gate')==='1'}catch(x){}if(!PRANK||ok)return;
+const g=document.createElement('div');g.id='gate';g.innerHTML=`<div class="gcard"><div class="glock">🔒</div><h2>Accès réservé</h2><p>Pour ouvrir ton agenda, écris un <b>compliment sincère</b> sur ton mari.</p><textarea id="gtxt" rows="3" placeholder="Mon mari est…"></textarea><p class="gmsg" id="gmsg"></p><button id="gok">Ouvrir mon agenda</button></div>`;document.body.appendChild(g);
+const bad=['pas bon','pas terrible','nul','repas','cuisine','mauvais','beurk','degueu','degout','bof','rate','brule','fade','sale','immangeable','plat'],shortM=['Hmm… un peu court pour un mari pareil. Encore un effort 😌','C\'est tout ? Il mérite mieux que ça ✍️','Allez, une vraie phrase, avec le cœur ♡','Le cadenas n\'est pas convaincu… développe un peu 😏'],badM=['Accès refusé 🙅‍♂️ Le chef n\'a pas apprécié ce commentaire.','Erreur 404 : compliment introuvable. Réessaie sans parler de cuisine 😤','Le chef se retire en cuisine pour pleurer… Essaie encore 🥲'];
+let tries=0;const msg2=t=>{const m=document.getElementById('gmsg');m.textContent=t;m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')};
+document.getElementById('gok').onclick=()=>{const v=document.getElementById('gtxt').value.trim(),n=v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');tries++;
+if(bad.some(w=>new RegExp('\\b'+w).test(n))){msg2(badM[tries%badM.length]);return}
+if(v.length<15||v.split(/\s+/).length<3){msg2(shortM[tries%shortM.length]);return}
+try{sessionStorage.setItem('agenda2027-gate','1')}catch(x){}g.querySelector('.gcard').innerHTML='<div class="ghearts">💖💕💗</div><h2>Accès autorisé ♡</h2><p>Merci ma chérie ♡<br>Le chef te pardonne… pour cette fois 😘</p>';
+for(let i=0;i<18;i++){const h=document.createElement('i');h.className='gh';h.textContent=['💗','💕','♡','💖'][i%4];h.style.left=Math.random()*100+'%';h.style.animationDelay=(Math.random()*.8)+'s';g.appendChild(h)}
+setTimeout(()=>{g.classList.add('out');setTimeout(()=>g.remove(),600)},2600)};
+setTimeout(()=>document.getElementById('gtxt').focus(),400)}
+function openCover(){if(cov.classList.contains('open'))return;setTimeout(prankGate,900);try{const lb=+localStorage.getItem('agenda2027-lastbk')||0;if(Object.keys(S).length>4&&Date.now()-lb>30*864e5)setTimeout(()=>toast('Pense à sauvegarder ton agenda : ♡ Accueil › Enregistrer dans Fichiers'),1500)}catch(x){}cov.classList.add('open');document.body.classList.remove('shut');setTimeout(()=>cov.classList.add('gone'),matchMedia('(prefers-reduced-motion: reduce)').matches?0:1150)}
 cov.addEventListener('click',openCover);cov.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')openCover()});
 tabs.addEventListener('click',e=>{if(e.target.id==='close')showCover()});
 function render(){renderKey(location.hash.slice(1))}
